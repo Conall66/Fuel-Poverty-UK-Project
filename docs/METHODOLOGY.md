@@ -149,6 +149,10 @@ future value would be expected to fall in if the straight-line trend held.
 
 ## Exploratory analysis
 
+`analysis/correlation.R` tests whether fuel poverty and WMI are related across
+local authorities, using the corrected data. Its results are summarised in the
+README under "Key findings".
+
 `analysis/descriptive.R` produces the box plots, distributions and scatter
 plots in `outputs/figures/`, and calculates Spearman correlations between fuel
 poverty and WMI for each year. It still reads `data/interim/mortality_data.csv`,

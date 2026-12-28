@@ -19,6 +19,61 @@ Joint project: Conall Templeman and James Garside.
 Read [docs/METHODOLOGY.md](docs/METHODOLOGY.md) before you draw conclusions
 from the maps. It lists the data sources and the limits of each one.
 
+## Key findings
+
+**Coverage: England only.** The fuel poverty statistics cover England's 309
+local authorities. Scotland, Wales and Northern Ireland measure fuel poverty in
+different ways and are not included, so these results do not describe the UK
+as a whole.
+
+**We found no measurable link between fuel poverty and winter mortality at
+local authority level, either positive or negative.** Areas with more fuel
+poverty do not have a noticeably higher (or lower) Winter Mortality Index.
+
+| Test | Result | Meaning |
+|---|---|---|
+| Correlation across areas, each winter 2012/13 to 2020/21 | ρ between −0.09 and 0.09; no winter significant (all p > 0.1) | No link in any single winter |
+| Correlation of each area's 9-winter average | ρ = 0.02, p = 0.71 | No link once year-to-year noise is averaged out |
+| Area-winters above the median on both measures | 26.9% (25% expected by chance) | Little more overlap than chance |
+| England-wide totals, 9 winters | ρ = 0.24, p = 0.53 | Too few points to say anything |
+
+ρ is Spearman's rank correlation: +1 means the two always rise together, −1
+means one always falls as the other rises, and 0 means no relationship. The
+p-value is the chance of seeing a correlation at least this strong if there
+were no real link; below 0.05 is the usual bar for "significant".
+
+Reproduce these figures with `Rscript analysis/correlation.R`.
+
+### How reliable are the findings?
+
+"No link found" is **not** the same as "fuel poverty does not affect winter
+deaths". Several things make a real link hard to detect with this data:
+
+- **Local winter mortality figures are noisy.** A typical area's WMI has a 95%
+  confidence interval of ±3.9 points, while areas differ from each other by
+  about 7.6 points (standard deviation). Around half of the differences on the
+  map could be chance.
+- **The WMI measures the winter rise in deaths, not how many people die.** An
+  area with high deaths all year round can have a low WMI. Age structure,
+  care-home populations and general health affect it strongly, and this
+  analysis does not adjust for them.
+- **Area averages hide individuals.** A local authority contains fuel-poor and
+  non-fuel-poor households. A link between households and deaths may not show
+  up when whole areas are compared (the ecological fallacy).
+- **Fuel poverty figures for 2012–2018 are converted estimates.** They are
+  scaled from an older measure, so the pattern between areas in those years is
+  approximate (see [docs/METHODOLOGY.md](docs/METHODOLOGY.md)).
+- **Some data is missing.** ONS does not publish an index where winter deaths
+  did not exceed non-winter deaths. These area-winters (77 of 2,781) are left
+  out, not counted as zero.
+- **COVID-19.** Winters 2019/20 and 2020/21 use the ONS series excluding
+  COVID-19 deaths. England's WMI for 2020/21 (1.2) is far below other winters,
+  so treat that winter with care.
+
+The forecasts in the dashboard are straight-line trends for illustration and
+are not findings. The bivariate map shows where high values of both measures
+happen to coincide; it does not show that one causes the other.
+
 ## Opening the dashboard
 
 ### 1. One-time setup
