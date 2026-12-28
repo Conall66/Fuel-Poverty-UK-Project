@@ -1,20 +1,9 @@
+# Step 05: mean winter minimum temperature (UK, Dec-Feb) for winters
+# 2012/13 to 2021/22, aligned with the WMI. Writes app/data/uk_winter_tmin.csv.
+# Run from the repository root.
 
-# Temperature data
+source("pipeline/R/temperature.R")
 
-library(janitor)
+url <- "https://www.metoffice.gov.uk/pub/data/weather/uk/climate/datasets/Tmin/date/UK.txt"
 
-txt_file <- "https://www.metoffice.gov.uk/pub/data/weather/uk/climate/datasets/Tmin/date/UK.txt"
-data <- read.table(txt_file, skip = 7, header = TRUE, sep = "", stringsAsFactors = FALSE, fill = TRUE)
-
-# Remove the first row
-data <- data[-1, ]
-
-# Keep only the first and the fifth last columns
-data <- data[, c(1, ncol(data) - 4)]
-colnames(data) <- c("Year", "Min_Temp")
-
-# Filter rows for years 2012 to 2021
-data <- data[data$Year >= 2012 & data$Year <= 2021, ]
-
-file_name <- "app/data/uk_winter_tmin.csv"
-write.csv(data, file_name, row.names = FALSE)
+write.csv(winter_tmin(readLines(url), 2012:2021), "app/data/uk_winter_tmin.csv", row.names = FALSE)
