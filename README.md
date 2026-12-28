@@ -19,20 +19,65 @@ Joint project: Conall Templeman and James Garside.
 Read [docs/METHODOLOGY.md](docs/METHODOLOGY.md) before you draw conclusions
 from the maps. It lists the data sources and the limits of each one.
 
-## Running the dashboard
+## Opening the dashboard
 
-You need R 4.1 or later. Install the packages once:
+### 1. One-time setup
 
-```r
-install.packages(c("shiny", "shinyjs", "leaflet", "sf", "dplyr", "ggplot2",
-                   "readxl", "testthat"))
+You need R 4.1 or later.
+
+**macOS with Homebrew R** (`brew install r`): Homebrew's R builds packages
+from source. The map package `sf` needs some geospatial libraries first, and
+compiling needs the Xcode command line tools:
+
+```sh
+xcode-select --install                       # skip if already installed
+brew install pkgconf gdal geos proj udunits
 ```
 
-Then, from the repository root:
+**Windows, or R from CRAN on macOS:** CRAN provides ready-built packages, so
+skip the step above.
 
-```r
-shiny::runApp("app")
+Then install the R packages. This takes a few minutes the first time, because
+`sf` is compiled:
+
+```sh
+Rscript -e 'install.packages(c("shiny", "shinyjs", "leaflet", "sf", "dplyr", "ggplot2", "readxl", "testthat"), repos = "https://cloud.r-project.org")'
 ```
+
+### 2. Start the dashboard
+
+From a terminal in the repository root (the folder that contains `app/`):
+
+```sh
+Rscript -e 'shiny::runApp("app", launch.browser = TRUE)'
+```
+
+The dashboard opens in your web browser. The terminal also prints its address
+(for example `Listening on http://127.0.0.1:1234`), which you can open by hand.
+Press `Ctrl+C` in the terminal to stop it.
+
+**In RStudio:** open `Fuel-Poverty-UK-Project.Rproj`, then either run
+`shiny::runApp("app")` in the console, or open `app/app.R` and click
+**Run App**.
+
+### 3. Using it
+
+1. Choose a view: **Fuel Poverty**, **Winter Mortality** or **Combined Analysis**.
+2. Move the **Select Year** slider. It only offers years that have data for
+   that view (winter mortality stops at winter 2020/21).
+3. Hover over an area to see its figures. Click an area to select it for the
+   trend chart, the forecast and the combined pattern over time.
+4. In the fuel poverty view, tick **Show Year-on-Year Changes** to see arrows
+   where an area's rate changed by more than 20%.
+
+### If it does not start
+
+- `cannot open file 'data/...'`: R is looking in the wrong folder. Start the
+  app with `shiny::runApp("app")` from the repository root, not by running
+  `app.R` from another folder.
+- `there is no package called 'sf'` (or another package): repeat step 1. If
+  `sf` fails to install on macOS, check that the `brew install` line ran
+  without errors.
 
 Everything the app reads is in `app/data/`, so the `app/` folder can be
 deployed on its own (for example to shinyapps.io).
